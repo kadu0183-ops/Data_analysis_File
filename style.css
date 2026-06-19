@@ -1,0 +1,182 @@
+﻿/* Variáveis globais do hub principal. */
+:root {
+  --bg: #eef3f8;
+  --surface: #ffffff;
+  --surface-soft: #f6f9fd;
+  --text: #172033;
+  --muted: #64748b;
+  --line: #d5dee9;
+  --primary: #1769e0;
+  --primary-dark: #0f55b8;
+  --shadow: 0 14px 34px rgba(23, 32, 51, 0.12);
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Reset simples para comportamento consistente em todos os navegadores. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background: var(--bg);
+}
+
+button {
+  border: 0;
+  font: inherit;
+}
+
+/* Cabeçalho da página principal. */
+.hub-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px clamp(16px, 4vw, 42px);
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 8px;
+  color: #ffffff;
+  background: var(--primary);
+  font-weight: 900;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.5vw, 2rem);
+  line-height: 1.1;
+}
+
+.brand p {
+  margin: 5px 0 0;
+  color: var(--muted);
+}
+
+.language-actions,
+.tab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.language-btn,
+.tab-btn {
+  min-height: 42px;
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: var(--text);
+  background: #e7edf5;
+  cursor: pointer;
+  font-weight: 800;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.language-btn:hover,
+.tab-btn:hover {
+  background: #d9e5f2;
+}
+
+.language-btn.active,
+.tab-btn.active {
+  color: #ffffff;
+  background: var(--primary);
+}
+
+/* Barra de abas dos sistemas. */
+.tab-bar {
+  padding: 12px clamp(16px, 4vw, 42px);
+  background: rgba(255, 255, 255, 0.78);
+  border-bottom: 1px solid var(--line);
+}
+
+.tab-btn {
+  min-width: 160px;
+}
+
+/* Área que exibe um sistema por vez. */
+.systems-shell {
+  padding: 14px;
+}
+
+.system-page {
+  display: none;
+}
+
+.system-page.active {
+  display: block;
+}
+
+.system-title {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.system-title h2 {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.2vw, 1.8rem);
+}
+
+.system-title p {
+  max-width: 620px;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+/* Iframe onde cada sistema original é carregado. */
+iframe {
+  display: block;
+  width: 100%;
+  height: calc(100vh - 196px);
+  min-height: 620px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+/* Ajustes para telas menores. */
+@media (max-width: 760px) {
+  .hub-header,
+  .system-title {
+    display: grid;
+    align-items: start;
+  }
+
+  .language-btn,
+  .tab-btn {
+    width: 100%;
+  }
+
+  iframe {
+    height: calc(100vh - 270px);
+    min-height: 560px;
+  }
+}
+
+

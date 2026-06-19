@@ -1,0 +1,85 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hub - Itens Agrupados</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Cabeçalho da página principal que reúne os três sistemas. -->
+  <header class="hub-header">
+    <div class="brand">
+      <span class="brand-mark">HUB</span>
+      <div>
+        <h1 data-i18n="title">Itens agrupados</h1>
+        <p data-i18n="subtitle">Abra cada sistema original por uma aba central.</p>
+      </div>
+    </div>
+
+    <!-- Botões para traduzir a interface do hub. Os sistemas dentro das abas continuam originais. -->
+    <div class="language-actions" aria-label="Selecionar idioma">
+      <button class="language-btn active" type="button" data-lang="pt">Português</button>
+      <button class="language-btn" type="button" data-lang="en">English</button>
+    </div>
+  </header>
+
+  <!-- Navegação principal: cada botão ativa um sistema sem recarregar o hub. -->
+  <nav class="tab-bar" aria-label="Sistemas disponíveis">
+    <button class="tab-btn active" type="button" data-system="logs" data-i18n="logsTab">
+      Logs Analytics
+    </button>
+    <button class="tab-btn" type="button" data-system="wheel" data-i18n="wheelTab">
+      Wheel Analytics
+    </button>
+    <button class="tab-btn" type="button" data-system="parts" data-i18n="partsTab">
+      Editor Parts
+    </button>
+  </nav>
+
+  <main class="systems-shell">
+    <!-- Sistema 1: carrega o index.html real da pasta 01-Logs_analytics. -->
+    <section id="logs" class="system-page active" aria-labelledby="logsTitle">
+      <div class="system-title">
+        <h2 id="logsTitle" data-i18n="logsTitle">Logs Analytics</h2>
+        <p data-i18n="logsDescription">Sistema original para análise de logs gerados por PLC.</p>
+      </div>
+      <iframe
+        id="logsFrame"
+        title="Logs Analytics"
+        src="logs_analytics.html">
+      </iframe>
+    </section>
+
+    <!-- Sistema 2: carrega o Wheel Analytics original, com importação e salvamento em base local. -->
+    <section id="wheel" class="system-page" aria-labelledby="wheelTitle">
+      <div class="system-title">
+        <h2 id="wheelTitle" data-i18n="wheelTitle">Wheel Analytics</h2>
+        <p data-i18n="wheelDescription">Sistema original para importar, analisar e salvar medições de wheelset.</p>
+      </div>
+      <iframe
+        id="wheelFrame"
+        title="Wheel Analytics"
+        src="wheel_analytics.html">
+      </iframe>
+    </section>
+
+    <!-- Sistema 3: carrega o editor de parts list original. -->
+    <section id="parts" class="system-page" aria-labelledby="partsTitle">
+      <div class="system-title">
+        <h2 id="partsTitle" data-i18n="partsTitle">Editor Parts</h2>
+        <p data-i18n="partsDescription">Sistema original para editar e agrupar listas de peças.</p>
+      </div>
+      <iframe
+        id="partsFrame"
+        title="Editor Parts"
+        src="editor_parts.html">
+      </iframe>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
